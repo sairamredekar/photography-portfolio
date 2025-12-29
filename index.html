@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sairam Redekar | Photographer</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #0f0f0f;
+      color: #fff;
+    }
+
+    header {
+      padding: 40px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+    }
+
+    header p {
+      opacity: 0.8;
+      margin-top: 10px;
+    }
+
+    nav {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    nav a {
+      color: #fff;
+      margin: 0 15px;
+      text-decoration: none;
+      opacity: 0.8;
+    }
+
+    nav a:hover {
+      opacity: 1;
+    }
+
+    /* FILTER BUTTONS */
+    .filter-buttons {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .filter-buttons button {
+      background: transparent;
+      border: 1px solid #555;
+      color: #fff;
+      padding: 10px 18px;
+      margin: 5px;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .filter-buttons button.active {
+      background: #fff;
+      color: #000;
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
+    }
+
+    /* GALLERY */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+      padding: 20px;
+    }
+
+    .gallery img {
+      width: 100%;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.3s ease, opacity 0.4s ease;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    .gallery img.hide {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* LIGHTBOX */
+    .lightbox {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+
+    .lightbox img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 12px;
+    }
+
+    /* ABOUT + CONTACT */
+    .about,
+    .contact {
+      max-width: 900px;
+      margin: auto;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .contact a {
+      display: inline-block;
+      margin: 10px;
+      padding: 12px 20px;
+      border-radius: 25px;
+      background: #25D366;
+      color: #000;
+      text-decoration: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      opacity: 0.6;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Sairam Redekar</h1>
+    <p>Photographer | Goa</p>
+  </header>
+
+  <nav>
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <!-- FILTER BUTTONS -->
+  <div class="filter-buttons">
+    <button class="active" onclick="filterGallery('all', this)">All</button>
+    <button onclick="filterGallery('wedding', this)">Weddings</button>
+    <button onclick="filterGallery('portrait', this)">Portraits</button>
+    <button onclick="filterGallery('travel', this)">Travel</button>
+  </div>
+
+  <!-- GALLERY -->
+  <section id="work" class="gallery">
+    <img src="https://picsum.photos/600/400?1" data-category="wedding">
+    <img src="https://picsum.photos/600/400?2" data-category="wedding">
+    <img src="https://picsum.photos/600/400?3" data-category="portrait">
+    <img src="https://picsum.photos/600/400?4" data-category="portrait">
+    <img src="https://picsum.photos/600/400?5" data-category="travel">
+    <img src="https://picsum.photos/600/400?6" data-category="travel">
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="about">
+    <h2>About Me</h2>
+    <p>
+      I am a professional photographer based in Goa, capturing weddings,
+      portraits, lifestyle, and travel moments with a cinematic touch.
+    </p>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <h2>Book a Shoot</h2>
+    <a href="https://wa.me/919999999999">WhatsApp Me</a>
+  </section>
+
+  <footer>
+    © 2025 Sairam Redekar Photography
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img">
+  </div>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    const images = document.querySelectorAll('.gallery img');
+
+    images.forEach(img => {
+      img.addEventListener('click', () => {
+        openLightbox(img.src);
+      });
+    });
+
+    function filterGallery(category, btn) {
+      document.querySelectorAll('.filter-buttons button')
+        .forEach(b => b.classList.remove('active'));
+
+      btn.classList.add('active');
+
+      images.forEach(img => {
+        if (category === 'all' || img.dataset.category === category) {
+          img.classList.remove('hide');
+        } else {
+          img.classList.add('hide');
+        }
+      });
+    }
+
+    function openLightbox(src) {
+      document.getElementById('lightbox').style.display = 'flex';
+      document.getElementById('lightbox-img').src = src;
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').style.display = 'none';
+    }
+  </script>
+
+</body>
+</html>
